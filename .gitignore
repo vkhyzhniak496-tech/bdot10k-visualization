@@ -1,0 +1,44 @@
+# Środowiska wirtualne i pliki tymczasowe Pythona
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Paczki i dane przestrzenne z Geoportalu (BDOT10k)
+PL.PZGiK.*/
+BDOT10k/
+XSD/
+*.zip
+*.gml
+*.xml
+*.gfs
+*.gpkg
+*.gpkg-shm
+*.gpkg-wal
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.qgs
+*.qgz
+*.qml
+
+# Dokumenty PDF
+*.pdf
+
+# IDE i pliki systemowe
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

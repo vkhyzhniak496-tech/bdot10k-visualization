@@ -1,0 +1,1758 @@
+{
+  "meta": {
+    "nazwa": "Reguły symbolizacji BDOT10k (mapa topograficzna 1:10 000)",
+    "wzorzec": "Wtyczka QGIS GUGiK BDOT10k_GML_SHP / Rozporządzenie ws. BDOT10k",
+    "skala_bazowa": 10000,
+    "jednostka_rozmiaru": "mm_mapy"
+  },
+  "classes": {
+    "OT_PTTR_A": {
+      "label": "Roślinność trawiasta i uprawy rolne",
+      "z_order": 10,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#E8F2D6", "stroke": "#C5D9A8", "width_px": 0.8 },
+      "rules": [
+        {
+          "label": "Uprawa na gruntach ornych",
+          "match": { "rodzaj": "~ornych" },
+          "fill": "#F5F3E6",
+          "stroke": "#DDD9C3",
+          "stroke_width_mm": 0.08
+        },
+        {
+          "label": "Roślinność trawiasta",
+          "match": {},
+          "fill": "#E4F1CF",
+          "stroke": "#C5DBA8",
+          "stroke_width_mm": 0.08
+        }
+      ]
+    },
+    "OT_PTGN_A": {
+      "label": "Grunty nieużytkowane",
+      "z_order": 15,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#EFE2BD", "stroke": "#C9B684", "width_px": 0.8 },
+      "rules": [
+        {
+          "label": "Teren piaszczysty lub żwirowy",
+          "match": { "rodzaj": "~piaszczyst" },
+          "fill": "#F3E5BE",
+          "stroke": "#CBB682",
+          "stroke_width_mm": 0.1,
+          "pattern": "sand",
+          "pattern_color": "#B39356"
+        },
+        {
+          "label": "Pozostałe grunty nieużytkowane",
+          "match": {},
+          "fill": "#EAE2D0",
+          "stroke": "#C2B9A5",
+          "stroke_width_mm": 0.1
+        }
+      ]
+    },
+    "OT_PTWZ_A": {
+      "label": "Wyrobiska i zwałowiska",
+      "z_order": 18,
+      "max_scale_denom": 100000,
+      "simple": { "fill": "#DECBB4", "stroke": "#9E7E5B", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Wyrobisko / zwałowisko",
+          "match": {},
+          "fill": "#E5D5C0",
+          "stroke": "#8F6B47",
+          "stroke_width_mm": 0.16,
+          "stroke_style": "dash",
+          "pattern": "quarry",
+          "pattern_color": "#8F6B47"
+        }
+      ]
+    },
+    "OT_PTLZ_A": {
+      "label": "Tereny leśne i zadrzewione",
+      "z_order": 20,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#B8E0A0", "stroke": "#6EA358", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Las iglasty",
+          "match": { "rodzaj": "las", "kategoria": "~iglast" },
+          "fill": "#B5DFA0",
+          "stroke": "#5D9449",
+          "stroke_width_mm": 0.14,
+          "pattern": "forest_coniferous",
+          "pattern_color": "#3A7230"
+        },
+        {
+          "label": "Las liściasty",
+          "match": { "rodzaj": "las", "kategoria": "~liściast" },
+          "fill": "#C1E5AC",
+          "stroke": "#649B4F",
+          "stroke_width_mm": 0.14,
+          "pattern": "forest_deciduous",
+          "pattern_color": "#3C7A34"
+        },
+        {
+          "label": "Las mieszany",
+          "match": { "rodzaj": "las" },
+          "fill": "#BBE2A6",
+          "stroke": "#5F964B",
+          "stroke_width_mm": 0.14,
+          "pattern": "forest_mixed",
+          "pattern_color": "#397531"
+        },
+        {
+          "label": "Zagajnik",
+          "match": { "rodzaj": "~zagajnik" },
+          "fill": "#CBEBB8",
+          "stroke": "#72A85D",
+          "stroke_width_mm": 0.12,
+          "pattern": "forest_young",
+          "pattern_color": "#49853F"
+        },
+        {
+          "label": "Zadrzewienie",
+          "match": {},
+          "fill": "#D2EFC0",
+          "stroke": "#7EB069",
+          "stroke_width_mm": 0.1,
+          "pattern": "forest_deciduous",
+          "pattern_color": "#558C4A"
+        }
+      ]
+    },
+    "OT_PTUT_A": {
+      "label": "Uprawy trwałe (sady, ogrody działkowe)",
+      "z_order": 25,
+      "max_scale_denom": 120000,
+      "simple": { "fill": "#C8E6B2", "stroke": "#7BA864", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Sad",
+          "match": { "rodzaj": "~sad" },
+          "fill": "#D5EDC2",
+          "stroke": "#7AA65E",
+          "stroke_width_mm": 0.12,
+          "pattern": "orchard",
+          "pattern_color": "#4A853E"
+        },
+        {
+          "label": "Ogródki działkowe",
+          "match": { "rodzaj": "~działkow" },
+          "fill": "#DCEEC8",
+          "stroke": "#87A66E",
+          "stroke_width_mm": 0.14,
+          "pattern": "allotment",
+          "pattern_color": "#648C4E"
+        },
+        {
+          "label": "Plantacja / szkółka roślin",
+          "match": {},
+          "fill": "#CFEAB9",
+          "stroke": "#76A05B",
+          "stroke_width_mm": 0.12,
+          "pattern": "orchard",
+          "pattern_color": "#4B8040"
+        }
+      ]
+    },
+    "OT_PTRK_A": {
+      "label": "Roślinność krzewiasta",
+      "z_order": 28,
+      "max_scale_denom": 100000,
+      "simple": { "fill": "#D0EBC0", "stroke": "#80AC6B", "width_px": 0.9 },
+      "rules": [
+        {
+          "label": "Krzewy",
+          "match": {},
+          "fill": "#D7EFC7",
+          "stroke": "#7CA868",
+          "stroke_width_mm": 0.1,
+          "pattern": "shrubs",
+          "pattern_color": "#4B823E"
+        }
+      ]
+    },
+    "OT_PTZB_A": {
+      "label": "Tereny zabudowane",
+      "z_order": 30,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#EED8C8", "stroke": "#C9AD99", "width_px": 0.9 },
+      "rules": [
+        {
+          "label": "Zabudowa wielorodzinna",
+          "match": { "rodzaj": "~wielorodzin" },
+          "fill": "#F0D3C2",
+          "stroke": "#C9A38E",
+          "stroke_width_mm": 0.1
+        },
+        {
+          "label": "Zabudowa jednorodzinna",
+          "match": { "rodzaj": "~jednorodzin" },
+          "fill": "#F5E1CE",
+          "stroke": "#D4B89E",
+          "stroke_width_mm": 0.1
+        },
+        {
+          "label": "Zabudowa przemysłowo-składowa",
+          "match": { "rodzaj": "~przemysł" },
+          "fill": "#E2DCE3",
+          "stroke": "#B5ABB8",
+          "stroke_width_mm": 0.12
+        },
+        {
+          "label": "Zabudowa handlowo-usługowa",
+          "match": { "rodzaj": "~handlow" },
+          "fill": "#EED5DF",
+          "stroke": "#C7A3B2",
+          "stroke_width_mm": 0.12
+        },
+        {
+          "label": "Pozostała zabudowa",
+          "match": {},
+          "fill": "#EDE0D4",
+          "stroke": "#C9B8A8",
+          "stroke_width_mm": 0.1
+        }
+      ]
+    },
+    "OT_PTNZ_A": {
+      "label": "Pozostałe tereny niezabudowane",
+      "z_order": 32,
+      "max_scale_denom": 120000,
+      "simple": { "fill": "#E2DFD9", "stroke": "#B8B2A8", "width_px": 0.9 },
+      "rules": [
+        {
+          "label": "Teren przemysłowo-składowy",
+          "match": { "rodzaj": "~przemysł" },
+          "fill": "#DFDBE0",
+          "stroke": "#AEA8B2",
+          "stroke_width_mm": 0.12
+        },
+        {
+          "label": "Teren pod urządzeniami technicznymi",
+          "match": {},
+          "fill": "#E5E2DC",
+          "stroke": "#B8B3A9",
+          "stroke_width_mm": 0.1
+        }
+      ]
+    },
+    "OT_PTSO_A": {
+      "label": "Składowiska odpadów",
+      "z_order": 34,
+      "max_scale_denom": 100000,
+      "simple": { "fill": "#CFC5B6", "stroke": "#8A7C68", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Składowisko odpadów",
+          "match": {},
+          "fill": "#D4CAB9",
+          "stroke": "#7D6F5B",
+          "stroke_width_mm": 0.16,
+          "pattern": "quarry",
+          "pattern_color": "#7D6F5B"
+        }
+      ]
+    },
+    "OT_PTPL_A": {
+      "label": "Place",
+      "z_order": 36,
+      "max_scale_denom": 60000,
+      "simple": { "fill": "#E8E5DF", "stroke": "#B8B3AA", "width_px": 0.9 },
+      "rules": [
+        {
+          "label": "Plac o nawierzchni utwardzonej",
+          "match": { "materialNawierzchni": ["masa bitumiczna", "kostka prefabrykowana", "kostka kamienna", "beton", "płyty betonowe"] },
+          "fill": "#EAE8E3",
+          "stroke": "#B3AEA6",
+          "stroke_width_mm": 0.12
+        },
+        {
+          "label": "Plac gruntowy / żwirowy",
+          "match": {},
+          "fill": "#EFE8D6",
+          "stroke": "#C2B89F",
+          "stroke_width_mm": 0.12
+        }
+      ]
+    },
+    "OT_PTKM_A": {
+      "label": "Tereny komunikacyjne",
+      "z_order": 38,
+      "max_scale_denom": 80000,
+      "simple": { "fill": "#DFDDD9", "stroke": "#A8A59F", "width_px": 0.9 },
+      "rules": [
+        {
+          "label": "Teren komunikacyjny",
+          "match": {},
+          "fill": "#E2E0DC",
+          "stroke": "#ACA9A2",
+          "stroke_width_mm": 0.12
+        }
+      ]
+    },
+    "OT_KUSK_A": {
+      "label": "Kompleksy sportowe i rekreacyjne",
+      "z_order": 42,
+      "max_scale_denom": 80000,
+      "simple": { "fill": "#CDE8C4", "stroke": "#6EA363", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Park lub skwer / ogród botaniczny",
+          "match": { "rodzaj": ["~park", "~ogród"] },
+          "fill": "#CBEAC0AA",
+          "stroke": "#5B9450",
+          "stroke_width_mm": 0.15,
+          "stroke_style": "dash"
+        },
+        {
+          "label": "Kompleks sportowo-rekreacyjny",
+          "match": {},
+          "fill": "#D8ECC899",
+          "stroke": "#6E9E60",
+          "stroke_width_mm": 0.14,
+          "stroke_style": "dash"
+        }
+      ]
+    },
+    "OT_KUMN_A": {
+      "label": "Kompleksy mieszkaniowe",
+      "z_order": 44,
+      "max_scale_denom": 50000,
+      "simple": { "fill": "#F0DDD080", "stroke": "#C29B82", "width_px": 0.9 },
+      "rules": [
+        { "label": "Kompleks mieszkaniowy", "match": {}, "fill": "#00000000", "stroke": "#C49C84AA", "stroke_width_mm": 0.12, "stroke_style": "dot" }
+      ]
+    },
+    "OT_KUHO_A": {
+      "label": "Kompleksy hotelowo-wypoczynkowe",
+      "z_order": 45,
+      "max_scale_denom": 50000,
+      "simple": { "fill": "#F0D8D880", "stroke": "#BA8888", "width_px": 0.9 },
+      "rules": [
+        { "label": "Hotel / ośrodek", "match": {}, "fill": "#F2DEDEA0", "stroke": "#B88484", "stroke_width_mm": 0.12, "stroke_style": "dash" }
+      ]
+    },
+    "OT_KUHU_A": {
+      "label": "Kompleksy handlowo-usługowe",
+      "z_order": 46,
+      "max_scale_denom": 50000,
+      "simple": { "fill": "#EED2DE90", "stroke": "#BA829C", "width_px": 0.9 },
+      "rules": [
+        { "label": "Kompleks handlowy", "match": {}, "fill": "#F0D6E280", "stroke": "#B87E98", "stroke_width_mm": 0.12, "stroke_style": "dash" }
+      ]
+    },
+    "OT_KUOS_A": {
+      "label": "Kompleksy oświatowe",
+      "z_order": 47,
+      "max_scale_denom": 50000,
+      "simple": { "fill": "#F5E7B890", "stroke": "#C4A95B", "width_px": 1.0 },
+      "rules": [
+        { "label": "Szkoła / uczelnia / przedszkole", "match": {}, "fill": "#F7EBC088", "stroke": "#BD9F4C", "stroke_width_mm": 0.14, "stroke_style": "dash" }
+      ]
+    },
+    "OT_KUOZ_A": {
+      "label": "Kompleksy ochrony zdrowia",
+      "z_order": 48,
+      "max_scale_denom": 50000,
+      "simple": { "fill": "#F5D0D090", "stroke": "#C96B6B", "width_px": 1.0 },
+      "rules": [
+        { "label": "Szpital / ośrodek zdrowia", "match": {}, "fill": "#F7D6D688", "stroke": "#C76363", "stroke_width_mm": 0.15, "stroke_style": "dash" }
+      ]
+    },
+    "OT_KUPG_A": {
+      "label": "Kompleksy przemysłowo-gospodarcze",
+      "z_order": 49,
+      "max_scale_denom": 60000,
+      "simple": { "fill": "#DDD5E080", "stroke": "#998BA0", "width_px": 1.0 },
+      "rules": [
+        { "label": "Zakład przemysłowy / elektrownia", "match": {}, "fill": "#DED7E370", "stroke": "#8F8098", "stroke_width_mm": 0.15, "stroke_style": "dash" }
+      ]
+    },
+    "OT_KUKO_A": {
+      "label": "Kompleksy komunikacyjne",
+      "z_order": 50,
+      "max_scale_denom": 60000,
+      "simple": { "fill": "#D8DEE690", "stroke": "#8A95A6", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Parking",
+          "match": { "rodzaj": "~parking" },
+          "fill": "#E2E4E8C0",
+          "stroke": "#8F96A3",
+          "stroke_width_mm": 0.12
+        },
+        {
+          "label": "Stacja paliw / dworzec / lotnisko / port",
+          "match": {},
+          "fill": "#DCE2EAC0",
+          "stroke": "#7D8A9E",
+          "stroke_width_mm": 0.15,
+          "stroke_style": "dash"
+        }
+      ]
+    },
+    "OT_KUZA_A": {
+      "label": "Kompleksy zabytkowe i muzealne",
+      "z_order": 51,
+      "max_scale_denom": 60000,
+      "simple": { "fill": "#E8D5C480", "stroke": "#9E6B47", "width_px": 1.0 },
+      "rules": [
+        { "label": "Zespół zabytkowy / muzealny", "match": {}, "fill": "#EAD8C870", "stroke": "#99633E", "stroke_width_mm": 0.16, "stroke_style": "dash" }
+      ]
+    },
+    "OT_KUSC_A": {
+      "label": "Kompleksy sakralne i cmentarze",
+      "z_order": 52,
+      "max_scale_denom": 100000,
+      "simple": { "fill": "#C9DFC7", "stroke": "#5B785A", "width_px": 1.1 },
+      "rules": [
+        {
+          "label": "Cmentarz",
+          "match": { "rodzaj": "~cmentarz" },
+          "fill": "#CFE2CE",
+          "stroke": "#556E54",
+          "stroke_width_mm": 0.18,
+          "pattern": "cemetery",
+          "pattern_color": "#455945"
+        },
+        {
+          "label": "Zespół sakralny lub klasztorny",
+          "match": {},
+          "fill": "#E5DCE899",
+          "stroke": "#7C6385",
+          "stroke_width_mm": 0.16,
+          "stroke_style": "dash"
+        }
+      ]
+    },
+    "OT_BUSP_A": {
+      "label": "Obiekty sportowe i rekreacyjne",
+      "z_order": 55,
+      "max_scale_denom": 40000,
+      "simple": { "fill": "#BCE3B4", "stroke": "#528F4A", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Obiekt sportowy w budowie",
+          "match": { "kategoriaIstnienia": "~budow" },
+          "fill": "#FFF3DB",
+          "stroke": "#C65D00",
+          "stroke_width_mm": 0.22,
+          "stroke_style": "dash",
+          "pattern": "construction",
+          "pattern_color": "#E67E00",
+          "max_scale_denom": 80000
+        },
+        {
+          "label": "Basen",
+          "match": { "rodzaj": "~basen" },
+          "fill": "#8BD2F5",
+          "stroke": "#247BB5",
+          "stroke_width_mm": 0.16
+        },
+        {
+          "label": "Kort tenisowy",
+          "match": { "rodzaj": "~kort" },
+          "fill": "#D99B78",
+          "stroke": "#8F5334",
+          "stroke_width_mm": 0.14
+        },
+        {
+          "label": "Plac sportowy / stadion / plac zabaw",
+          "match": {},
+          "fill": "#C2E6B8",
+          "stroke": "#57944F",
+          "stroke_width_mm": 0.14
+        }
+      ]
+    },
+    "OT_OIKM_A": {
+      "label": "Obiekty komunikacyjne powierzchniowe (pasy startowe)",
+      "z_order": 56,
+      "max_scale_denom": 100000,
+      "simple": { "fill": "#C8C8CC", "stroke": "#66666B", "width_px": 1.2 },
+      "rules": [
+        { "label": "Pas startowy", "match": {}, "fill": "#CFCFD4", "stroke": "#55555C", "stroke_width_mm": 0.2 }
+      ]
+    },
+    "OT_OIMK_A": {
+      "label": "Mokradła, bagna i tereny podmokłe",
+      "z_order": 60,
+      "max_scale_denom": 80000,
+      "simple": { "fill": "#BCE0DF99", "stroke": "#4B97B8", "width_px": 0.9 },
+      "rules": [
+        {
+          "label": "Bagno",
+          "match": { "rodzaj": "~bagno" },
+          "fill": "#B5DCE660",
+          "stroke": "#3386B0",
+          "stroke_width_mm": 0.12,
+          "stroke_style": "dash",
+          "pattern": "swamp",
+          "pattern_color": "#267BA8"
+        },
+        {
+          "label": "Teren podmokły",
+          "match": {},
+          "fill": "#C5E4EC48",
+          "stroke": "#4995BA",
+          "stroke_width_mm": 0.1,
+          "stroke_style": "dot",
+          "pattern": "wetland",
+          "pattern_color": "#2D82B0"
+        }
+      ]
+    },
+    "OT_OISZ_A": {
+      "label": "Szuwary",
+      "z_order": 62,
+      "max_scale_denom": 50000,
+      "simple": { "fill": "#B8DFC690", "stroke": "#4B9C7C", "width_px": 0.9 },
+      "rules": [
+        {
+          "label": "Szuwary",
+          "match": {},
+          "fill": "#BFE3CC55",
+          "stroke": "#429678",
+          "stroke_width_mm": 0.1,
+          "pattern": "reeds",
+          "pattern_color": "#2B7D65"
+        }
+      ]
+    },
+    "OT_PTWP_A": {
+      "label": "Wody powierzchniowe",
+      "z_order": 70,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#9BD2F5", "stroke": "#2C7BC0", "width_px": 1.2 },
+      "rules": [
+        {
+          "label": "Woda płynąca (rzeki, kanały)",
+          "match": { "rodzaj": "~płynąc" },
+          "fill": "#9AD0F5",
+          "stroke": "#2678BF",
+          "stroke_width_mm": 0.2
+        },
+        {
+          "label": "Woda stojąca (jeziora, stawy)",
+          "match": {},
+          "fill": "#A8D8F7",
+          "stroke": "#2D7FC4",
+          "stroke_width_mm": 0.18
+        }
+      ]
+    },
+    "OT_SWRM_L": {
+      "label": "Rowy melioracyjne",
+      "z_order": 74,
+      "max_scale_denom": 35000,
+      "simple": { "fill": null, "stroke": "#3385C6", "width_px": 1.1 },
+      "rules": [
+        {
+          "label": "Rów pod powierzchnią",
+          "match": { "polozenie": "~pod" },
+          "color": "#3385C6",
+          "width_mm": 0.22,
+          "line_style": "dash",
+          "dash_mm": [1.5, 1.0]
+        },
+        {
+          "label": "Rów melioracyjny",
+          "match": {},
+          "color": "#2F84C8",
+          "width_mm": 0.22
+        }
+      ]
+    },
+    "OT_SWRS_L": {
+      "label": "Rzeki i strumienie",
+      "z_order": 76,
+      "max_scale_denom": 150000,
+      "simple": { "fill": null, "stroke": "#1E6FBF", "width_px": 1.8 },
+      "rules": [
+        {
+          "label": "Ciek pod powierzchnią",
+          "match": { "polozenie": "~pod" },
+          "color": "#1E6FBF",
+          "width_mm": 0.3,
+          "line_style": "dash",
+          "dash_mm": [1.8, 1.0]
+        },
+        {
+          "label": "Rzeka",
+          "match": { "rodzaj": "~rzeka" },
+          "color": "#1A6CC2",
+          "width_mm": 0.45
+        },
+        {
+          "label": "Strumień, potok lub struga",
+          "match": {},
+          "color": "#267EC9",
+          "width_mm": 0.28,
+          "max_scale_denom": 60000
+        }
+      ]
+    },
+    "OT_SWKN_L": {
+      "label": "Kanały",
+      "z_order": 78,
+      "max_scale_denom": 120000,
+      "simple": { "fill": null, "stroke": "#1B68BA", "width_px": 1.8 },
+      "rules": [
+        {
+          "label": "Kanał",
+          "match": {},
+          "color": "#1B68BA",
+          "width_mm": 0.4,
+          "casing_color": "#0F4680",
+          "casing_width_mm": 0.62
+        }
+      ]
+    },
+    "OT_BUHD_A": {
+      "label": "Budowle hydrotechniczne powierzchniowe",
+      "z_order": 80,
+      "max_scale_denom": 40000,
+      "simple": { "fill": "#B0BEC5", "stroke": "#37474F", "width_px": 1.2 },
+      "rules": [
+        { "label": "Budowla hydrotechniczna", "match": {}, "fill": "#B0BEC5", "stroke": "#263238", "stroke_width_mm": 0.2 }
+      ]
+    },
+    "OT_BUHD_L": {
+      "label": "Budowle hydrotechniczne liniowe (jazy, zapory)",
+      "z_order": 82,
+      "max_scale_denom": 40000,
+      "simple": { "fill": null, "stroke": "#1C4F7A", "width_px": 2.0 },
+      "rules": [
+        {
+          "label": "Jaz / zapora",
+          "match": {},
+          "color": "#1A3F5F",
+          "width_mm": 0.45,
+          "marker": { "type": "fence_tick", "spacing_mm": 1.6, "size_mm": 0.65, "color": "#1A3F5F" }
+        }
+      ]
+    },
+    "OT_BUUO_L": {
+      "label": "Umocnienia brzegów i ściany oporowe",
+      "z_order": 84,
+      "max_scale_denom": 30000,
+      "simple": { "fill": null, "stroke": "#546E7A", "width_px": 1.4 },
+      "rules": [
+        {
+          "label": "Umocnienie brzegu / ostroga",
+          "match": { "rodzaj": ["~brzegu", "~ostroga"] },
+          "color": "#215C8A",
+          "width_mm": 0.3,
+          "marker": { "type": "fence_tick", "spacing_mm": 1.8, "size_mm": 0.5, "color": "#215C8A" }
+        },
+        {
+          "label": "Ściana oporowa",
+          "match": {},
+          "color": "#4A4A4A",
+          "width_mm": 0.3,
+          "marker": { "type": "hachure", "spacing_mm": 1.8, "size_mm": 0.6, "color": "#4A4A4A", "side": "right" }
+        }
+      ]
+    },
+    "OT_RTLW_L": {
+      "label": "Poziomice i skarpy",
+      "z_order": 90,
+      "max_scale_denom": 25000,
+      "simple": { "fill": null, "stroke": "#A87042", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Skarpa (kreski spadkowe)",
+          "match": { "rodzaj": "~skarpa" },
+          "color": "#7D5029",
+          "width_mm": 0.24,
+          "marker": { "type": "hachure", "spacing_mm": 1.5, "size_mm": 0.75, "color": "#7D5029", "side": "right" }
+        },
+        {
+          "label": "Poziomica pogrubiona (co 5 m / kod 0010_802)",
+          "match": { "kodKarto10k": "0010_802" },
+          "color": "#9E6435",
+          "width_mm": 0.28
+        },
+        {
+          "label": "Poziomica zasadnicza (0010_803 / 804)",
+          "match": { "kodKarto10k": ["0010_803", "0010_804"] },
+          "color": "#B37A4B",
+          "width_mm": 0.16
+        },
+        {
+          "label": "Poziomica pomocnicza (0010_805)",
+          "match": { "kodKarto10k": "0010_805" },
+          "color": "#BE8A5E",
+          "width_mm": 0.14,
+          "line_style": "dash",
+          "dash_mm": [2.2, 0.9]
+        },
+        {
+          "label": "Poziomica pozostała",
+          "match": {},
+          "color": "#B37A4B",
+          "width_mm": 0.15
+        }
+      ]
+    },
+    "OT_BUZM_L": {
+      "label": "Wały przeciwpowodziowe, nasypy i wykopy",
+      "z_order": 94,
+      "max_scale_denom": 35000,
+      "simple": { "fill": null, "stroke": "#8D5B34", "width_px": 1.5 },
+      "rules": [
+        {
+          "label": "Wał przeciwpowodziowy / grobla",
+          "match": { "rodzaj": "~wał" },
+          "color": "#7B4E2A",
+          "width_mm": 0.28,
+          "marker": { "type": "hachure", "spacing_mm": 1.7, "size_mm": 0.8, "color": "#7B4E2A", "side": "both" }
+        },
+        {
+          "label": "Nasyp",
+          "match": { "rodzaj": "~nasyp" },
+          "color": "#8A5A32",
+          "width_mm": 0.24,
+          "marker": { "type": "hachure", "spacing_mm": 1.8, "size_mm": 0.7, "color": "#8A5A32", "side": "both" }
+        },
+        {
+          "label": "Fosa sucha / wykop",
+          "match": {},
+          "color": "#734B2B",
+          "width_mm": 0.22,
+          "line_style": "dash",
+          "dash_mm": [1.8, 0.8],
+          "marker": { "type": "hachure", "spacing_mm": 2.0, "size_mm": 0.65, "color": "#734B2B", "side": "right" }
+        }
+      ]
+    },
+    "OT_TCON_A": {
+      "label": "Obszary Natura 2000",
+      "z_order": 100,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#4CAF5022", "stroke": "#2E7D32", "width_px": 1.6 },
+      "rules": [
+        {
+          "label": "Obszar Natura 2000",
+          "match": {},
+          "fill": "#4CAF5014",
+          "stroke": "#2E7D32",
+          "stroke_width_mm": 0.35,
+          "stroke_style": "dash_dot"
+        }
+      ]
+    },
+    "OT_TCPK_A": {
+      "label": "Parki krajobrazowe",
+      "z_order": 102,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#388E3C1E", "stroke": "#1B5E20", "width_px": 1.8 },
+      "rules": [
+        {
+          "label": "Park krajobrazowy",
+          "match": {},
+          "fill": "#388E3C14",
+          "stroke": "#1B5E20",
+          "stroke_width_mm": 0.4,
+          "stroke_style": "dash"
+        }
+      ]
+    },
+    "OT_TCPN_A": {
+      "label": "Parki narodowe",
+      "z_order": 104,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#2E7D3222", "stroke": "#1B5E20", "width_px": 2.2 },
+      "rules": [
+        {
+          "label": "Park narodowy",
+          "match": {},
+          "fill": "#2E7D3218",
+          "stroke": "#145219",
+          "stroke_width_mm": 0.5,
+          "stroke_style": "dash_dot"
+        }
+      ]
+    },
+    "OT_TCRZ_A": {
+      "label": "Rezerwaty przyrody",
+      "z_order": 106,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#66BB6A28", "stroke": "#2E7D32", "width_px": 1.8 },
+      "rules": [
+        {
+          "label": "Rezerwat przyrody",
+          "match": {},
+          "fill": "#66BB6A1C",
+          "stroke": "#1E6B24",
+          "stroke_width_mm": 0.38,
+          "stroke_style": "dash"
+        }
+      ]
+    },
+    "OT_SUPR_L": {
+      "label": "Przewody rurowe (ciepłownicze, wodociągowe, gazowe)",
+      "z_order": 110,
+      "max_scale_denom": 25000,
+      "simple": { "fill": null, "stroke": "#B86B2B", "width_px": 1.3 },
+      "rules": [
+        {
+          "label": "Przewód ciepłowniczy",
+          "match": { "rodzaj": "~ciepłownicz" },
+          "color": "#C62828",
+          "width_mm": 0.24,
+          "marker": { "type": "pipeline_dot", "spacing_mm": 4.0, "size_mm": 0.55, "color": "#C62828" }
+        },
+        {
+          "label": "Przewód wodociągowy",
+          "match": { "rodzaj": "~wodociąg" },
+          "color": "#1565C0",
+          "width_mm": 0.24,
+          "marker": { "type": "pipeline_dot", "spacing_mm": 4.0, "size_mm": 0.55, "color": "#1565C0" }
+        },
+        {
+          "label": "Przewód gazowy",
+          "match": { "rodzaj": "~gazow" },
+          "color": "#D48806",
+          "width_mm": 0.24,
+          "marker": { "type": "pipeline_dot", "spacing_mm": 4.0, "size_mm": 0.55, "color": "#D48806" }
+        },
+        {
+          "label": "Przewód naftowy / inny",
+          "match": {},
+          "color": "#5D4037",
+          "width_mm": 0.24,
+          "marker": { "type": "pipeline_dot", "spacing_mm": 4.0, "size_mm": 0.55, "color": "#5D4037" }
+        }
+      ]
+    },
+    "OT_SULN_L": {
+      "label": "Linie elektroenergetyczne",
+      "z_order": 115,
+      "max_scale_denom": 35000,
+      "simple": { "fill": null, "stroke": "#8E24AA", "width_px": 1.2 },
+      "rules": [
+        {
+          "label": "Linia najwyższego napięcia (NN)",
+          "match": { "rodzaj": "~najwyższego" },
+          "color": "#7B1FA2",
+          "width_mm": 0.34,
+          "max_scale_denom": 80000,
+          "marker": { "type": "power_arrow", "spacing_mm": 5.5, "size_mm": 0.9, "color": "#7B1FA2" }
+        },
+        {
+          "label": "Linia wysokiego napięcia (WN)",
+          "match": { "rodzaj": "~wysokiego" },
+          "color": "#8E24AA",
+          "width_mm": 0.26,
+          "max_scale_denom": 60000,
+          "marker": { "type": "power_arrow", "spacing_mm": 6.0, "size_mm": 0.75, "color": "#8E24AA" }
+        },
+        {
+          "label": "Linia średniego napięcia (SN)",
+          "match": {},
+          "color": "#5C4B63",
+          "width_mm": 0.18,
+          "marker": { "type": "power_arrow", "spacing_mm": 7.0, "size_mm": 0.55, "color": "#5C4B63" }
+        }
+      ]
+    },
+    "OT_SKRP_L": {
+      "label": "Ciągi ruchu pieszego i rowerowego",
+      "z_order": 125,
+      "max_scale_denom": 25000,
+      "simple": { "fill": null, "stroke": "#5E8A5E", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Ciąg pieszo-rowerowy w budowie",
+          "match": { "kategoriaIstnienia": "~budow" },
+          "color": "#D96B00",
+          "width_mm": 0.28,
+          "line_style": "dash",
+          "dash_mm": [1.8, 1.0],
+          "max_scale_denom": 60000
+        },
+        {
+          "label": "Droga dla rowerów",
+          "match": { "rodzaj": "~rower" },
+          "color": "#C94A4A",
+          "width_mm": 0.26,
+          "line_style": "dash",
+          "dash_mm": [1.8, 0.9]
+        },
+        {
+          "label": "Ścieżka",
+          "match": { "rodzaj": "~ścieżka" },
+          "color": "#6E5A49",
+          "width_mm": 0.18,
+          "line_style": "dash",
+          "dash_mm": [1.2, 1.0]
+        },
+        {
+          "label": "Aleja lub pasaż",
+          "match": {},
+          "color": "#7A7A76",
+          "width_mm": 0.2,
+          "line_style": "dash",
+          "dash_mm": [1.4, 0.8]
+        }
+      ]
+    },
+    "OT_SKPP_L": {
+      "label": "Przeprawy (promy, brody)",
+      "z_order": 128,
+      "max_scale_denom": 60000,
+      "simple": { "fill": null, "stroke": "#1565C0", "width_px": 1.6 },
+      "rules": [
+        {
+          "label": "Przeprawa wodna",
+          "match": {},
+          "color": "#1565C0",
+          "width_mm": 0.35,
+          "line_style": "dash",
+          "dash_mm": [2.2, 1.4]
+        }
+      ]
+    },
+    "OT_SKDR_L": {
+      "label": "Osie dróg (ukrywane tam gdzie są jezdnie OT_SKJZ_L)",
+      "z_order": 130,
+      "max_scale_denom": 45000,
+      "simple": { "fill": null, "stroke": "#9E9EA6", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Autostrady / ekspresowe (rysowane przez OT_SKJZ_L)",
+          "match": { "klasaDrogi": ["~autostrad", "~ekspres"] },
+          "hidden": true
+        },
+        {
+          "label": "Pozostałe osie dróg (subtelne tło)",
+          "match": {},
+          "color": "#8E939E60",
+          "width_mm": 0.16,
+          "max_scale_denom": 25000
+        }
+      ]
+    },
+    "OT_SKJZ_L": {
+      "label": "Jezdnie dróg",
+      "z_order": 135,
+      "max_scale_denom": 0,
+      "simple": { "fill": null, "stroke": "#66666E", "width_px": 1.6 },
+      "rules": [
+        {
+          "label": "Jezdnia drogi w budowie",
+          "match": { "kategoriaIstnienia": "~budow" },
+          "color": "#FF9800",
+          "width_mm": 0.65,
+          "line_style": "dash",
+          "dash_mm": [2.4, 1.2],
+          "casing_color": "#7A3600",
+          "casing_width_mm": 0.95,
+          "max_scale_denom": 0
+        },
+        {
+          "label": "Autostrada",
+          "match": { "klasaDrogi": "~autostrad" },
+          "color": "#E64A19",
+          "width_mm": 1.05,
+          "casing_color": "#4A1405",
+          "casing_width_mm": 1.45,
+          "max_scale_denom": 0
+        },
+        {
+          "label": "Droga ekspresowa",
+          "match": { "klasaDrogi": "~ekspres" },
+          "color": "#F57C00",
+          "width_mm": 0.9,
+          "casing_color": "#4E2600",
+          "casing_width_mm": 1.28,
+          "max_scale_denom": 0
+        },
+        {
+          "label": "Droga główna ruchu przyśpieszonego (GP)",
+          "match": { "klasaDrogi": "~przyśpiesz" },
+          "color": "#FFA726",
+          "width_mm": 0.78,
+          "casing_color": "#4A3410",
+          "casing_width_mm": 1.12,
+          "max_scale_denom": 0
+        },
+        {
+          "label": "Droga główna (G)",
+          "match": { "klasaDrogi": "~główna" },
+          "color": "#FFD54F",
+          "width_mm": 0.7,
+          "casing_color": "#4A3E18",
+          "casing_width_mm": 1.02,
+          "max_scale_denom": 0
+        },
+        {
+          "label": "Droga zbiorcza (Z)",
+          "match": { "klasaDrogi": "~zbiorcz" },
+          "color": "#FFF59D",
+          "width_mm": 0.56,
+          "casing_color": "#5C5845",
+          "casing_width_mm": 0.84,
+          "max_scale_denom": 150000
+        },
+        {
+          "label": "Droga gruntowa",
+          "match": { "materialNawierzchni": ["grunt naturalny", "żwir"] },
+          "color": "#A37E52",
+          "width_mm": 0.28,
+          "line_style": "dash",
+          "dash_mm": [2.2, 1.0],
+          "max_scale_denom": 35000
+        },
+        {
+          "label": "Droga lokalna (L) utwardzona",
+          "match": { "klasaDrogi": "~lokaln" },
+          "color": "#FFFFFF",
+          "width_mm": 0.44,
+          "casing_color": "#6B6B70",
+          "casing_width_mm": 0.68,
+          "max_scale_denom": 60000
+        },
+        {
+          "label": "Droga dojazdowa (D)",
+          "match": { "klasaDrogi": "~dojazd" },
+          "color": "#FAFAFA",
+          "width_mm": 0.36,
+          "casing_color": "#7A7A80",
+          "casing_width_mm": 0.56,
+          "max_scale_denom": 40000
+        },
+        {
+          "label": "Droga wewnętrzna",
+          "match": {},
+          "color": "#F7F6F2",
+          "width_mm": 0.3,
+          "casing_color": "#8A8882",
+          "casing_width_mm": 0.48,
+          "max_scale_denom": 30000
+        }
+      ]
+    },
+    "OT_SKTR_L": {
+      "label": "Tory kolejowe i tramwajowe",
+      "z_order": 142,
+      "max_scale_denom": 120000,
+      "simple": { "fill": null, "stroke": "#212121", "width_px": 1.8 },
+      "rules": [
+        {
+          "label": "Tor kolejowy / tramwajowy w budowie",
+          "match": { "kategoriaIstnienia": "~budow" },
+          "color": "#C65D00",
+          "width_mm": 0.42,
+          "line_style": "dash",
+          "dash_mm": [2.2, 1.2],
+          "max_scale_denom": 150000
+        },
+        {
+          "label": "Tor tramwajowy",
+          "match": { "rodzajPojazduSzynowego": "~tramwaj" },
+          "color": "#4A4A4A",
+          "width_mm": 0.22,
+          "max_scale_denom": 35000,
+          "marker": { "type": "tram", "spacing_mm": 2.2, "size_mm": 0.5, "color": "#4A4A4A" }
+        },
+        {
+          "label": "Linia kolejowa dwutorowa",
+          "match": { "liczbaTorow": "2" },
+          "color": "#1A1A1A",
+          "width_mm": 0.42,
+          "marker": { "type": "railway", "spacing_mm": 2.4, "size_mm": 1.0, "color": "#1A1A1A" }
+        },
+        {
+          "label": "Linia kolejowa jednotorowa / bocznica",
+          "match": {},
+          "color": "#212121",
+          "width_mm": 0.32,
+          "marker": { "type": "railway", "spacing_mm": 2.8, "size_mm": 0.8, "color": "#212121" }
+        }
+      ]
+    },
+    "OT_BUIB_A": {
+      "label": "Perony i inne budowle powierzchniowe",
+      "z_order": 146,
+      "max_scale_denom": 30000,
+      "simple": { "fill": "#CFCBC4", "stroke": "#6E6A63", "width_px": 1.0 },
+      "rules": [
+        { "label": "Peron / amfiteatr", "match": {}, "fill": "#D5D0C8", "stroke": "#6E6962", "stroke_width_mm": 0.16 }
+      ]
+    },
+    "OT_BUIB_L": {
+      "label": "Perony i inne budowle liniowe",
+      "z_order": 147,
+      "max_scale_denom": 30000,
+      "simple": { "fill": null, "stroke": "#5E5A54", "width_px": 1.5 },
+      "rules": [
+        { "label": "Peron kolejowy / tężnia", "match": {}, "color": "#5C5750", "width_mm": 0.36 }
+      ]
+    },
+    "OT_BUSP_L": {
+      "label": "Bieżnie i tory sportowe",
+      "z_order": 148,
+      "max_scale_denom": 30000,
+      "simple": { "fill": null, "stroke": "#C66B43", "width_px": 1.4 },
+      "rules": [
+        { "label": "Bieżnia / tor sportowy", "match": {}, "color": "#C46A42", "width_mm": 0.32 }
+      ]
+    },
+    "OT_BUIN_L": {
+      "label": "Mosty, wiadukty, estakady, kładki i tunele",
+      "z_order": 152,
+      "max_scale_denom": 60000,
+      "simple": { "fill": null, "stroke": "#212121", "width_px": 2.4 },
+      "rules": [
+        {
+          "label": "Obiekt inżynierski w budowie",
+          "match": { "kategoriaIstnienia": "~budow" },
+          "color": "#FFB300",
+          "width_mm": 0.6,
+          "line_style": "dash",
+          "dash_mm": [1.8, 1.0],
+          "max_scale_denom": 100000
+        },
+        {
+          "label": "Tunel / przejście podziemne",
+          "match": { "rodzaj": ["~tunel", "~podziemne"] },
+          "color": "#37474F",
+          "width_mm": 0.55,
+          "line_style": "dash",
+          "dash_mm": [1.5, 1.0]
+        },
+        {
+          "label": "Most / wiadukt / estakada / kładka",
+          "match": {},
+          "color": "#FFFFFF",
+          "width_mm": 0.55,
+          "casing_color": "#1C1C1C",
+          "casing_width_mm": 0.95,
+          "marker": { "type": "bridge_wings", "spacing_mm": 0.0, "size_mm": 0.9, "color": "#1C1C1C" }
+        }
+      ]
+    },
+    "OT_BUTR_L": {
+      "label": "Suwnice, taśmociągi, wyciągi",
+      "z_order": 154,
+      "max_scale_denom": 30000,
+      "simple": { "fill": null, "stroke": "#455A64", "width_px": 1.3 },
+      "rules": [
+        {
+          "label": "Suwnica / taśmociąg",
+          "match": {},
+          "color": "#455A64",
+          "width_mm": 0.24,
+          "marker": { "type": "fence_tick", "spacing_mm": 2.4, "size_mm": 0.55, "color": "#455A64" }
+        }
+      ]
+    },
+    "OT_OIKM_L": {
+      "label": "Ekrany akustyczne",
+      "z_order": 156,
+      "max_scale_denom": 25000,
+      "simple": { "fill": null, "stroke": "#546E7A", "width_px": 1.4 },
+      "rules": [
+        {
+          "label": "Ekran akustyczny",
+          "match": {},
+          "color": "#455A64",
+          "width_mm": 0.26,
+          "marker": { "type": "fence_tick", "spacing_mm": 1.8, "size_mm": 0.45, "color": "#455A64" }
+        }
+      ]
+    },
+    "OT_OIOR_L": {
+      "label": "Pomosty, mola i mury historyczne",
+      "z_order": 158,
+      "max_scale_denom": 25000,
+      "simple": { "fill": null, "stroke": "#6D4C41", "width_px": 1.4 },
+      "rules": [
+        {
+          "label": "Pomost / molo",
+          "match": { "rodzaj": "~pomost" },
+          "color": "#5D4037",
+          "width_mm": 0.26,
+          "marker": { "type": "pier_tick", "spacing_mm": 1.2, "size_mm": 0.55, "color": "#5D4037" }
+        },
+        {
+          "label": "Mur historyczny",
+          "match": {},
+          "color": "#4E342E",
+          "width_mm": 0.35,
+          "marker": { "type": "fence_tick", "spacing_mm": 2.0, "size_mm": 0.5, "color": "#4E342E" }
+        }
+      ]
+    },
+    "OT_OIPR_L": {
+      "label": "Rzędy drzew, żywopłoty, linie oddziałowe",
+      "z_order": 160,
+      "max_scale_denom": 25000,
+      "simple": { "fill": null, "stroke": "#388E3C", "width_px": 1.2 },
+      "rules": [
+        {
+          "label": "Linia oddziałowa w lesie",
+          "match": { "rodzaj": "~oddziałowa" },
+          "color": "#3A6E35",
+          "width_mm": 0.16,
+          "line_style": "dash",
+          "dash_mm": [2.2, 1.2]
+        },
+        {
+          "label": "Pas krzewów / żywopłot",
+          "match": { "rodzaj": "~żywopłot" },
+          "color": "#438A3E",
+          "width_mm": 0.22,
+          "marker": { "type": "hedge", "spacing_mm": 1.8, "size_mm": 0.5, "color": "#2E7D32" }
+        },
+        {
+          "label": "Rząd drzew",
+          "match": {},
+          "color": "#4E944880",
+          "width_mm": 0.12,
+          "marker": { "type": "tree_row", "spacing_mm": 2.6, "size_mm": 0.8, "color": "#2E7D32" }
+        }
+      ]
+    },
+    "OT_BUZT_A": {
+      "label": "Zbiorniki i osadniki powierzchniowe",
+      "z_order": 166,
+      "max_scale_denom": 40000,
+      "simple": { "fill": "#B0BEC5", "stroke": "#455A64", "width_px": 1.1 },
+      "rules": [
+        {
+          "label": "Osadnik",
+          "match": { "rodzaj": "~osadnik" },
+          "fill": "#A8D0DF",
+          "stroke": "#3A6B80",
+          "stroke_width_mm": 0.16
+        },
+        {
+          "label": "Zbiornik",
+          "match": {},
+          "fill": "#CFD8DC",
+          "stroke": "#455A64",
+          "stroke_width_mm": 0.18
+        }
+      ]
+    },
+    "OT_BUIT_A": {
+      "label": "Zespoły urządzeń technicznych (transformatory)",
+      "z_order": 168,
+      "max_scale_denom": 30000,
+      "simple": { "fill": "#FFECB3", "stroke": "#B71C1C", "width_px": 1.1 },
+      "rules": [
+        { "label": "Zespół transformatorów", "match": {}, "fill": "#FFF3CD", "stroke": "#B71C1C", "stroke_width_mm": 0.18 }
+      ]
+    },
+    "OT_OIOR_A": {
+      "label": "Szklarnie, wiaty, bunkry, ruiny",
+      "z_order": 170,
+      "max_scale_denom": 30000,
+      "simple": { "fill": "#D4E8EC", "stroke": "#607D8B", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Szklarnia",
+          "match": { "rodzaj": "~szklarnia" },
+          "fill": "#DCEEF2",
+          "stroke": "#547B87",
+          "stroke_width_mm": 0.14,
+          "pattern": "greenhouse",
+          "pattern_color": "#5E8B99"
+        },
+        {
+          "label": "Wiata lub altana",
+          "match": { "rodzaj": "~wiata" },
+          "fill": "#E8DCD2",
+          "stroke": "#7D685A",
+          "stroke_width_mm": 0.14,
+          "stroke_style": "dash"
+        },
+        {
+          "label": "Bunkier / ruina",
+          "match": {},
+          "fill": "#9E9E9E",
+          "stroke": "#333333",
+          "stroke_width_mm": 0.18
+        }
+      ]
+    },
+    "OT_BUBD_A": {
+      "label": "Budynki",
+      "z_order": 175,
+      "max_scale_denom": 50000,
+      "simple": { "fill": "#D9756C", "stroke": "#8C332B", "width_px": 0.9 },
+      "rules": [
+        {
+          "label": "Budynek w budowie",
+          "match": { "kategoriaIstnienia": "~budow" },
+          "fill": "#FFF3DB",
+          "stroke": "#C65D00",
+          "stroke_width_mm": 0.22,
+          "stroke_style": "dash",
+          "pattern": "construction",
+          "pattern_color": "#E67E00",
+          "max_scale_denom": 80000
+        },
+        {
+          "label": "Obiekt sakralny (kościół, kaplica)",
+          "match": { "funkcjaSzczegolowaBudynku": ["~kościół", "~kaplica", "~cerkiew", "~klasztor", "~synagoga"] },
+          "fill": "#9C2748",
+          "stroke": "#4A0E20",
+          "stroke_width_mm": 0.2
+        },
+        {
+          "label": "Budynek wielorodzinny",
+          "match": { "funkcjaSzczegolowaBudynku": "~wielorodzin" },
+          "fill": "#D4735E",
+          "stroke": "#7A3426",
+          "stroke_width_mm": 0.14
+        },
+        {
+          "label": "Budynek mieszkalny jednorodzinny",
+          "match": { "funkcjaOgolnaBudynku": "~mieszkalne" },
+          "fill": "#E39B84",
+          "stroke": "#8F4A38",
+          "stroke_width_mm": 0.12
+        },
+        {
+          "label": "Budynek użyteczności publicznej / biurowy / handlowy",
+          "match": { "funkcjaOgolnaBudynku": ["~biurowe", "~handlowo", "~oświat", "~szpital", "~kultury"] },
+          "fill": "#C97A94",
+          "stroke": "#75384D",
+          "stroke_width_mm": 0.14
+        },
+        {
+          "label": "Budynek przemysłowy / magazynowy",
+          "match": { "funkcjaOgolnaBudynku": ["~przemysłowe", "~magazynowe"] },
+          "fill": "#B0A4B8",
+          "stroke": "#5E5366",
+          "stroke_width_mm": 0.14
+        },
+        {
+          "label": "Garaż / budynek gospodarczy / transportu",
+          "match": { "funkcjaOgolnaBudynku": ["~transportu", "~rolnictwa"] },
+          "fill": "#C8B8A8",
+          "stroke": "#78695B",
+          "stroke_width_mm": 0.11,
+          "max_scale_denom": 30000
+        },
+        {
+          "label": "Pozostałe budynki",
+          "match": {},
+          "fill": "#D4A38F",
+          "stroke": "#805242",
+          "stroke_width_mm": 0.12
+        }
+      ]
+    },
+    "OT_ADMS_A": {
+      "label": "Granice miejscowości",
+      "z_order": 185,
+      "max_scale_denom": 150000,
+      "simple": { "fill": null, "stroke": "#5E5E5E", "width_px": 1.2 },
+      "rules": [
+        {
+          "label": "Granica miasta",
+          "match": { "rodzaj": "miasto" },
+          "fill": "#00000000",
+          "stroke": "#424242",
+          "stroke_width_mm": 0.32,
+          "stroke_style": "dash_dot"
+        },
+        {
+          "label": "Część miasta / osiedle",
+          "match": {},
+          "fill": "#00000000",
+          "stroke": "#75757599",
+          "stroke_width_mm": 0.18,
+          "stroke_style": "dot",
+          "max_scale_denom": 60000
+        }
+      ]
+    },
+    "OT_ADJA_A": {
+      "label": "Granice jednostek administracyjnych",
+      "z_order": 188,
+      "max_scale_denom": 0,
+      "simple": { "fill": null, "stroke": "#222222", "width_px": 2.0 },
+      "rules": [
+        {
+          "label": "Granica państwa",
+          "match": { "rodzaj": "~państwo" },
+          "fill": "#00000000",
+          "stroke": "#8E24AA",
+          "stroke_width_mm": 0.55,
+          "stroke_style": "dash_dot"
+        },
+        {
+          "label": "Granica województwa",
+          "match": { "rodzaj": "~województwo" },
+          "fill": "#00000000",
+          "stroke": "#6A1B9A",
+          "stroke_width_mm": 0.42,
+          "stroke_style": "dash_dot"
+        },
+        {
+          "label": "Granica powiatu",
+          "match": { "rodzaj": "~powiat" },
+          "fill": "#00000000",
+          "stroke": "#212121",
+          "stroke_width_mm": 0.38,
+          "stroke_style": "dash_dot"
+        },
+        {
+          "label": "Granica gminy",
+          "match": {},
+          "fill": "#00000000",
+          "stroke": "#424242",
+          "stroke_width_mm": 0.28,
+          "stroke_style": "dash"
+        }
+      ]
+    },
+    "OT_OIPR_P": {
+      "label": "Obiekty przyrodnicze punktowe (drzewa, krzewy, głazy)",
+      "z_order": 200,
+      "max_scale_denom": 18000,
+      "simple": { "fill": "#43A047", "stroke": "#1B5E20", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Pomnik przyrody",
+          "match": { "pomnikPrzyrody": "pomnik przyrody" },
+          "svg": "tree_monument.svg",
+          "size_mm": 2.4,
+          "max_scale_denom": 35000
+        },
+        {
+          "label": "Kępa krzewów",
+          "match": { "rodzaj": "~krzew" },
+          "svg": "shrub_clump.svg",
+          "size_mm": 1.7
+        },
+        {
+          "label": "Mały las",
+          "match": { "rodzaj": "~las" },
+          "svg": "small_forest.svg",
+          "size_mm": 2.2
+        },
+        {
+          "label": "Głaz narzutowy / skała",
+          "match": { "rodzaj": ["~głaz", "~skała"] },
+          "svg": "boulder.svg",
+          "size_mm": 2.0
+        },
+        {
+          "label": "Wejście do jaskini",
+          "match": { "rodzaj": "~jaskini" },
+          "svg": "cave.svg",
+          "size_mm": 2.2
+        },
+        {
+          "label": "Drzewo lub grupa drzew",
+          "match": {},
+          "svg": "tree_single.svg",
+          "size_mm": 1.5
+        }
+      ]
+    },
+    "OT_RTPW_P": {
+      "label": "Punkty wysokościowe w terenie",
+      "z_order": 205,
+      "max_scale_denom": 25000,
+      "simple": { "fill": "#795548", "stroke": "#3E2723", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Kopiec lub hałda",
+          "match": { "rodzaj": "~kopiec" },
+          "svg": "mound.svg",
+          "size_mm": 2.4
+        },
+        {
+          "label": "Dół",
+          "match": { "rodzaj": "~dół" },
+          "svg": "pit.svg",
+          "size_mm": 2.2
+        },
+        {
+          "label": "Punkt wysokościowy (z rzędną)",
+          "match": {},
+          "svg": "elevation_point.svg",
+          "size_mm": 1.2,
+          "label_attr": "wysokosc"
+        }
+      ]
+    },
+    "OT_BUZT_P": {
+      "label": "Zbiorniki punktowe",
+      "z_order": 210,
+      "max_scale_denom": 25000,
+      "simple": { "fill": "#78909C", "stroke": "#263238", "width_px": 1.0 },
+      "rules": [
+        { "label": "Zbiornik", "match": {}, "svg": "tank.svg", "size_mm": 2.0 }
+      ]
+    },
+    "OT_BUIT_P": {
+      "label": "Urządzenia techniczne punktowe (transformatory, stacje paliw)",
+      "z_order": 212,
+      "max_scale_denom": 25000,
+      "simple": { "fill": "#EF5350", "stroke": "#B71C1C", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Zespół dystrybutorów paliwa",
+          "match": { "rodzaj": "~paliwa" },
+          "svg": "fuel_station.svg",
+          "size_mm": 2.8,
+          "max_scale_denom": 40000
+        },
+        {
+          "label": "Ujęcie wody",
+          "match": { "rodzaj": "~wody" },
+          "svg": "well.svg",
+          "size_mm": 2.1
+        },
+        {
+          "label": "Transformator / inne urządzenie",
+          "match": {},
+          "svg": "transformer.svg",
+          "size_mm": 2.1
+        }
+      ]
+    },
+    "OT_BUWT_P": {
+      "label": "Budowle wysokie (słupy, maszty, kominy, wieże)",
+      "z_order": 215,
+      "max_scale_denom": 30000,
+      "simple": { "fill": "#424242", "stroke": "#111111", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Komin",
+          "match": { "rodzaj": "~komin" },
+          "svg": "chimney.svg",
+          "size_mm": 2.6,
+          "max_scale_denom": 45000
+        },
+        {
+          "label": "Maszt / wieża telekomunikacyjna",
+          "match": { "rodzaj": ["~maszt", "~telekomunikac"] },
+          "svg": "telecom_tower.svg",
+          "size_mm": 2.7,
+          "max_scale_denom": 45000
+        },
+        {
+          "label": "Wieża widokowa / ciśnień / obserwacyjna",
+          "match": { "rodzaj": "~wieża" },
+          "svg": "watch_tower.svg",
+          "size_mm": 2.6,
+          "max_scale_denom": 45000
+        },
+        {
+          "label": "Słup energetyczny",
+          "match": {},
+          "svg": "power_pole.svg",
+          "size_mm": 1.8
+        }
+      ]
+    },
+    "OT_BUTR_P": {
+      "label": "Obrotnice kolejowe",
+      "z_order": 218,
+      "max_scale_denom": 25000,
+      "simple": { "fill": "#546E7A", "stroke": "#212121", "width_px": 1.0 },
+      "rules": [
+        { "label": "Obrotnica kolejowa", "match": {}, "svg": "turntable.svg", "size_mm": 2.6 }
+      ]
+    },
+    "OT_OIOR_P": {
+      "label": "Obiekty orientacyjne (krzyże, kapliczki, pomniki, studnie)",
+      "z_order": 220,
+      "max_scale_denom": 25000,
+      "simple": { "fill": "#8E24AA", "stroke": "#4A148C", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Figura, kapliczka lub krzyż",
+          "match": { "rodzaj": ["~krzyż", "~kaplicz", "~figura"] },
+          "svg": "cross_shrine.svg",
+          "size_mm": 2.5
+        },
+        {
+          "label": "Pomnik",
+          "match": { "rodzaj": "~pomnik" },
+          "svg": "monument.svg",
+          "size_mm": 2.6
+        },
+        {
+          "label": "Studnia głębinowa",
+          "match": { "rodzaj": "~studnia" },
+          "svg": "well.svg",
+          "size_mm": 2.0
+        },
+        {
+          "label": "Bunkier lub schron",
+          "match": { "rodzaj": "~bunkier" },
+          "svg": "bunker.svg",
+          "size_mm": 2.2
+        },
+        {
+          "label": "Fontanna",
+          "match": { "rodzaj": "~fontanna" },
+          "svg": "fountain.svg",
+          "size_mm": 2.2
+        },
+        {
+          "label": "Odosobniona mogiła",
+          "match": { "rodzaj": "~mogiła" },
+          "svg": "grave.svg",
+          "size_mm": 2.2
+        },
+        {
+          "label": "Inny obiekt orientacyjny",
+          "match": {},
+          "svg": "point_default.svg",
+          "size_mm": 1.8
+        }
+      ]
+    },
+    "OT_KUPG_P": {
+      "label": "Elektrownie, podstacje, kopalnie",
+      "z_order": 222,
+      "max_scale_denom": 50000,
+      "simple": { "fill": "#C62828", "stroke": "#7F0000", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Kopalnia",
+          "match": { "rodzaj": "~kopalnia" },
+          "svg": "mine.svg",
+          "size_mm": 3.0
+        },
+        {
+          "label": "Elektrownia / podstacja elektroenergetyczna",
+          "match": {},
+          "svg": "power_plant.svg",
+          "size_mm": 2.8
+        }
+      ]
+    },
+    "OT_OIKM_P": {
+      "label": "Przystanki komunikacji, sygnalizatory, lądowiska",
+      "z_order": 225,
+      "max_scale_denom": 25000,
+      "simple": { "fill": "#FBC02D", "stroke": "#212121", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Obiekt komunikacyjny w budowie",
+          "match": { "kategoriaIstnienia": "~budow" },
+          "svg": "construction_point.svg",
+          "size_mm": 2.8,
+          "max_scale_denom": 80000
+        },
+        {
+          "label": "Stacja lub przystanek kolejowy",
+          "match": { "rodzaj": "~kolejow" },
+          "svg": "train_station.svg",
+          "size_mm": 3.0,
+          "max_scale_denom": 60000
+        },
+        {
+          "label": "Sygnalizator świetlny",
+          "match": { "rodzaj": "~sygnalizator" },
+          "svg": "traffic_light.svg",
+          "size_mm": 2.2,
+          "max_scale_denom": 15000
+        },
+        {
+          "label": "Lądowisko dla helikopterów",
+          "match": { "rodzaj": "~helikopter" },
+          "svg": "helipad.svg",
+          "size_mm": 3.0,
+          "max_scale_denom": 60000
+        },
+        {
+          "label": "Przystanek autobusowy lub tramwajowy",
+          "match": {},
+          "svg": "bus_stop.svg",
+          "size_mm": 2.2
+        }
+      ]
+    },
+    "OT_KUKO_P": {
+      "label": "Dworce, porty, lotniska",
+      "z_order": 228,
+      "max_scale_denom": 80000,
+      "simple": { "fill": "#1565C0", "stroke": "#0D47A1", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Lotnisko / lądowisko",
+          "match": { "rodzaj": "~lotnisko" },
+          "svg": "airport.svg",
+          "size_mm": 3.6,
+          "rotation_attr": "katObrotu"
+        },
+        {
+          "label": "Port wodny / przystań",
+          "match": { "rodzaj": "~port" },
+          "svg": "port.svg",
+          "size_mm": 3.2
+        },
+        {
+          "label": "Stacja kolejowa / dworzec",
+          "match": {},
+          "svg": "train_station.svg",
+          "size_mm": 3.2
+        }
+      ]
+    },
+    "OT_SKRW_P": {
+      "label": "Ronda i węzły drogowe",
+      "z_order": 230,
+      "max_scale_denom": 40000,
+      "simple": { "fill": "#FB8C00", "stroke": "#BF360C", "width_px": 1.2 },
+      "rules": [
+        {
+          "label": "Węzeł drogowy",
+          "match": { "rodzaj": "~węzeł" },
+          "svg": "interchange.svg",
+          "size_mm": 3.0,
+          "max_scale_denom": 80000
+        },
+        {
+          "label": "Rondo",
+          "match": {},
+          "svg": "roundabout.svg",
+          "size_mm": 2.2
+        }
+      ]
+    },
+    "OT_ADMS_P": {
+      "label": "Miejscowości (punkty i etykiety)",
+      "z_order": 235,
+      "min_scale_denom": 2500,
+      "max_scale_denom": 0,
+      "simple": { "fill": "#212121", "stroke": "#FFFFFF", "width_px": 1.0 },
+      "rules": [
+        {
+          "label": "Miasto",
+          "match": { "rodzaj": "miasto" },
+          "svg": "locality.svg",
+          "size_mm": 2.4,
+          "label_attr": "nazwa",
+          "max_scale_denom": 0
+        },
+        {
+          "label": "Część miasta / dzielnica",
+          "match": {},
+          "svg": "locality.svg",
+          "size_mm": 1.4,
+          "label_attr": "nazwa",
+          "max_scale_denom": 60000
+        }
+      ]
+    }
+  }
+}
