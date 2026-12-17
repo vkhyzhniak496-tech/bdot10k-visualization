@@ -86,7 +86,7 @@ Wyszukiwanie (`szukaj`) realizowane jest iteracyjnie na stosie: jeśli prostoką
   - Trafienia sortowane są zgodnie z kolejnością kartograficzną (obiekty wierzchnie przed dolnymi, przy czym przezroczyste poligony obrysowe takie jak granice gmin czy obszarów chronionych nie przysłaniają kliknięć w budynki i drogi).
 - **Wizualizacja topograficzna 1:10 000 (`bdot/cartography/`, `assets/`)**:
   - Rozmiary znaków, grubości linii, obrysów i odstępów symboli definiowane są w `assets/bdot10k_rules.json` w **milimetrach mapy 1:10 000** i przeliczane na piksele ekranu na podstawie skali widoku oraz rzeczywistego DPI ekranu ($M = \frac{1000 \cdot \text{DPI}/25.4}{\text{skala}}$, $\text{px} = \text{mm} \cdot 10 \cdot \text{skala}$).
-  - Przy małych skalach warstwy szczegółowe (punkty, poziomice, budynki, sieci uzbrojenia) są automatycznie ukrywane jeszcze przed zapytaniem do R-Tree zgodnie z parametrem `max_scale_denom`.
+  - Przy dużych skalach warstwy szczegółowe (punkty, poziomice, budynki, sieci uzbrojenia) są automatycznie ukrywane jeszcze przed zapytaniem do R-Tree zgodnie z parametrem `max_scale_denom`.
   - Obiekty o statusie `kategoriaIstnienia = 'w budowie'` posiadają wyróżnioną symbolizację na mapie topograficznej (ukośne kreskowanie budowlane i przerywany obrys dla budynków, przerywane jezdnie/tory, dedykowany symbol SVG dla punktów).
   - Drogi (`OT_SKJZ_L`) rysowane są dwuetapowo (najpierw ciemne obrysy, następnie kolorowe wypełnienia z posortowaniem wg klasy drogi i poziomu mostów/tuneli), co zapewnia czyste połączenia skrzyżowań.
 - **Optymalizacje rysowania (`bdot/ui/map_widget.py`)**:
@@ -131,3 +131,16 @@ Dodatkowo przyrostowe przesuwanie widoku o `(140, -90) px` w skali `1:5 000` (Bi
 ```
 
 W pasku narzędzi aplikacji dostępny jest przełącznik **„Indeks R-Tree”** (włącz/wyłącz na żywo) oraz przycisk **„Benchmark R-Tree”**, który bezpośrednio na bieżącym widoku mierzy i porównuje czasy zapytania oraz rysowania z indeksem i bez niego.
+
+---
+
+## 7. Wykorzystanie agenta AI w pracach nad projektem
+
+Podczas rozwoju i refaktoryzacji aplikacji wspomagano się agentem programistycznym **Antigravity** (Google DeepMind) pracującym na modelu **Gemini 4 Neon (High)**.
+
+Zakres wsparcia agenta obejmował:
+- zaprojektowanie i wydzielenie warstwowej architektury pakietu (`bdot/core`, `bdot/cartography`, `bdot/ui`, `assets/`),
+- rozbudowę strumieniowego parsera GML o bezpośredni odczyt archiwów ZIP, otwory i geometrie wieloczęściowe,
+- wdrożenie algorytmów identyfikacji obiektów, trybu porównawczego dla R-Tree oraz optymalizacji przyrostowego przesuwania widoku,
+- opracowanie reguł kartograficznych 1:10 000 (`assets/bdot10k_rules.json`), symboli SVG, wypełnień wzorowych, linii złożonych oraz reguł etykietowania,
+- przygotowanie testów jednostkowych (`tests/`), pomiarów wydajności oraz dokumentacji technicznej.

@@ -19,6 +19,10 @@ from PyQt6.QtGui import (
 from PyQt6.QtWidgets import QWidget
 
 from bdot.cartography import (
+    KLASY_PARKOW,
+    KLASY_Z_ETYKIETAMI,
+    PROG_ETYKIET_OBIEKTOW_SKALA,
+    PROG_ETYKIET_PARKOW_SKALA,
     RegulaStylu,
     SilnikStylow,
     mm_na_px,
@@ -644,7 +648,13 @@ class MapaBDOT(QWidget):
 
         obraz_finalny = nowy_bazowy.copy()
         if self.silnik_stylow.tryb == 'topo' and mianownik <= 55000.0:
-            klasy_etykiet = klasy_zapytania & {'OT_SKJZ_L', 'OT_SKDR_L', 'OT_SKRP_L', 'OT_ADMS_P', 'OT_RTPW_P'}
+            if mianownik <= PROG_ETYKIET_OBIEKTOW_SKALA:
+                docelowe_et = KLASY_Z_ETYKIETAMI
+            elif mianownik <= PROG_ETYKIET_PARKOW_SKALA:
+                docelowe_et = {'OT_SKJZ_L', 'OT_SKDR_L', 'OT_SKRP_L', 'OT_ADMS_P', 'OT_RTPW_P'} | KLASY_PARKOW
+            else:
+                docelowe_et = {'OT_SKJZ_L', 'OT_SKDR_L', 'OT_SKRP_L', 'OT_ADMS_P', 'OT_RTPW_P'}
+            klasy_etykiet = klasy_zapytania & docelowe_et
             if klasy_etykiet:
                 obiekty_et = self.indeks.pobierz_do_rysowania(
                     self.pobierz_bbox_widoku(), aktywne_klasy=klasy_etykiet, uzyj_indeksu=True, z_order_map=z_map
