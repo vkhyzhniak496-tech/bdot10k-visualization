@@ -693,6 +693,16 @@ class MapaBDOT(QWidget):
         z_map = self.silnik_stylow.pobierz_z_order_map()
         klasy_zapytania = self._klasy_do_zapytania(mianownik)
 
+        # Rozgrzewka cache geometrii/reguł przed pomiarem, aby pierwszy wariant (R-Tree) nie był obciążony leniwą inicjalizacją
+        obiekty_rozgrzewka = self.indeks.pobierz_do_rysowania(
+            ekran_bbox, aktywne_klasy=klasy_zapytania, uzyj_indeksu=True, z_order_map=z_map
+        )
+        for obj in obiekty_rozgrzewka:
+            if obj.geometria_qt is None:
+                self._przygotuj_geometrie_qt(obj)
+            if obj.regula_cache is None:
+                self.silnik_stylow.dopasuj_regule(obj)
+
         wyniki: Dict[str, float] = {}
         for etykieta, flaga in (('rtree', True), ('linear', False)):
             t0 = time.perf_counter()

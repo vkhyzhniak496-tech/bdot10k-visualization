@@ -102,7 +102,7 @@ Pomiary wykonano na trzech rzeczywistych powiatach BDOT10k (pełny styl topograf
 
 1. **Powiat m. Biała Podlaska (`PL.PZGiK.3700.0661`)**: `36 550` obiektów, `62` warstwy, `1 239` węzłów R-Tree (wysokość max `3`), czas wczytania GML + budowy R-Tree: **1,02 s**.
 2. **Powiat m. Szczecin (`PL.PZGiK.339.3262`)**: `172 124` obiekty, `66` warstw, `5 631` węzłów R-Tree (wysokość max `4`), czas wczytania GML + budowy R-Tree: **5,64 s**.
-3. **Powiat m. st. Warszawa (`1465_GML.zip`, odczyt bezpośrednio z archiwum ZIP 85 MB)**: `535 790` obiektów (w tym `1 392` w budowie), `70` warstw, `17 377` węzłów R-Tree (wysokość max `4`), czas wczytania ZIP + budowy R-Tree: **21,6 s**.
+3. **Powiat m. st. Warszawa (`1465_GML.zip`, odczyt bezpośrednio z archiwum ZIP 85 MB)**: `535 790` obiektów (w tym `1 392` w budowie), `70` warstw, `17 377` węzłów R-Tree (wysokość max `4`), czas wczytania ZIP + budowy R-Tree: **ok. 20–55 s** w testach empirycznych zależnie od cache'u dyskowego i obciążenia systemu operacyjnego (`21,6 s` w pomiarze przy rozgrzanym cache'u).
 
 | Powiat | Skala widoku | Obiekty w widoku | Zapytanie R-Tree | Zapytanie bez indeksu | Przyspieszenie zapytania | Redukcja testów bbox | Czas całkowity (R-Tree vs bez) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -136,11 +136,19 @@ W pasku narzędzi aplikacji dostępny jest przełącznik **„Indeks R-Tree”**
 
 ## 7. Wykorzystanie agenta AI w pracach nad projektem
 
-Podczas rozwoju i refaktoryzacji aplikacji wspomagano się agentem programistycznym **Antigravity** (Google DeepMind) pracującym na modelu **Gemini 4 Neon (High)**.
+### Parametry i konfiguracja agenta
+- **Agent / środowisko:** Google Antigravity (praca bezpośrednio na lokalnym katalogu projektu z uruchamianiem testów i weryfikacją wyrenderowanych obrazów mapy).
+- **Model językowy:** **Gemini 4 Neon (High)** (wysoki poziom wnioskowania / *High effort*).
+- **Tryb pracy:** początkowa realizacja wymagań w trybie celowym (`/goal` – wieloetapowe wykonanie z automatycznym testowaniem i oceną wizualną), a następnie iteracyjne korekty pod kontrolą autora projektu.
 
-Zakres wsparcia agenta obejmował:
-- zaprojektowanie i wydzielenie warstwowej architektury pakietu (`bdot/core`, `bdot/cartography`, `bdot/ui`, `assets/`),
-- rozbudowę strumieniowego parsera GML o bezpośredni odczyt archiwów ZIP, otwory i geometrie wieloczęściowe,
-- wdrożenie algorytmów identyfikacji obiektów, trybu porównawczego dla R-Tree oraz optymalizacji przyrostowego przesuwania widoku,
-- opracowanie reguł kartograficznych 1:10 000 (`assets/bdot10k_rules.json`), symboli SVG, wypełnień wzorowych, linii złożonych oraz reguł etykietowania,
-- przygotowanie testów jednostkowych (`tests/`), pomiarów wydajności oraz dokumentacji technicznej.
+### Dane wejściowe przekazane agentowi
+Agent rozpoczynał pracę na bazie przygotowanego wcześniej kontekstu i materiałów:
+- **Instrukcja ćwiczenia w formacie PDF** (`Cwiczenie-wizualizacja-danych-BDOT10k.pdf`) określająca wymagania dla wariantów podstawowego, rozszerzonego i zaawansowanego oraz wymagania formalne.
+- **Rzeczywiste paczki danych BDOT10k w formacie GML** z serwisu Geoportal wraz ze schematami aplikacyjnymi (`XSD/BDOT10k_BDOO.xsd`, `XSD/KARTO.xsd`): powiat m. Biała Podlaska (`PL.PZGiK.3700.0661`), powiat m. Szczecin (`PL.PZGiK.339.3262`) oraz – na etapie testów wydajnościowych – spakowane archiwum m.st. Warszawy (`1465_GML.zip`).
+- **Wstępna implementacja bazowa projektu** zawierająca działający strumieniowy parser GML, podstawowe struktury danych (`BoundingBox`, `ObiektBDOT`), pierwotne R-drzewo STR, szkielet interfejsu PyQt6 (`main.py`, `map_widget.py`) oraz bazową stylizację kategorii komunikacji (`SK`).
+- **Przepisy i standardy kartograficzne (ze źródeł zewnętrznych i wiedzy modelu):** na dysku nie przekazano plików z Dziennika Ustaw — agent sięgał samodzielnie (w oparciu o wiedzę domenową oraz wyszukiwanie w sieci) do wymogów *Rozporządzenia ws. BDOT10k i standardowych opracowań kartograficznych*, specyfikacji układu PL-1992 (`EPSG:2180`) oraz informacji o wtyczce GUGiK `BDOT10k_GML_SHP`, a konkretne wartości atrybutów i kodów `kodKarto10k` weryfikował bezpośrednio na lokalnych plikach GML i schematach XSD.
+
+### Przebieg prac wykonanych z udziałem agenta
+1. **Rozbudowa funkcjonalna:** rozszerzenie wstępnego parsera o bezpośredni odczyt plików `.zip`, obsługę otworów (`gml:interior`) i geometrii wieloczęściowych; wdrożenie własnych algorytmów identyfikacji obiektów (Ray Casting, odległość punktu od odcinka), trybu porównawczego dla R-Tree (z indeksem / bez indeksu + benchmark), buforowania przyrostowego przy przesuwaniu oraz silnika stylizacji 1:10 000 opartego na regułach JSON, symbolach SVG, wypełnieniach wzorowych i liniach złożonych.
+2. **Refaktoryzacja i rozbicie na moduły:** uporządkowanie kodu w czytelną strukturę warstwową (`bdot/core`, `bdot/cartography`, `bdot/ui`, `assets/`, `tests/`), odseparowanie logiki przestrzennej od PyQt6 oraz usunięcie nieużywanych plików i jednorazowych skryptów pomocniczych.
+3. **Drobne modyfikacje kartograficzne i ergonomiczne:** wyróżnienie obiektów w budowie (`kategoriaIstnienia = 'w budowie'`), doprecyzowanie progów skalowych widoczności `OT_ADMS_P` (ukrywanie punktów poniżej `1:2 500` i etykiet od `1:10 000`), dodanie etykiet nazw parków (od `1:5 000`) oraz szkół i innych nazwanych obiektów (od `1:2 000`), a także oczyszczenie nazw ulic z dublujących się i technicznych cech rejestru ULIC (np. `pl. Plac …` → `pl. …`, pomijanie cechy `inne`).

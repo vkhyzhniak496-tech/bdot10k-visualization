@@ -238,6 +238,11 @@ class Aplikacja(QMainWindow):
             f"Redukcja testów bbox: {redukcja_testow:.1f}x\n"
             f"Przyspieszenie całkowite klatki: {przysp_t:.2f}x"
         ).replace(",", " ")
+        if wynik['wszystkie'] > 0 and (wynik['kandydaci'] / wynik['wszystkie']) > 0.5:
+            msg += (
+                "\n\nUwaga: w bieżącym oddaleniu widoczna jest większość obiektów powiatu – "
+                "największy zysk z R-drzewa widać przy zbliżeniu (np. 1:10 000 – 1:5 000)."
+            )
         QMessageBox.information(self, "Benchmark: Z indeksem R-Tree vs Bez indeksu", msg)
 
     def pokaz_wydajnosc(

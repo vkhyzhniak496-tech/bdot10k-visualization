@@ -211,6 +211,20 @@ class RTree:
             if wb.max_e < min_e or wb.min_e > max_e or wb.max_n < min_n or wb.min_n > max_n:
                 continue
 
+            # Węzeł w całości zawiera się w obszarze zapytania – dodajemy poddrzewo bez dalszych testów bbox
+            if min_e <= wb.min_e and wb.max_e <= max_e and min_n <= wb.min_n and wb.max_n <= max_n:
+                if wezel.czy_lisc:
+                    wynik.extend(wezel.dzieci)
+                else:
+                    stos_pelne = list(wezel.dzieci)
+                    while stos_pelne:
+                        w = stos_pelne.pop()
+                        if w.czy_lisc:
+                            wynik.extend(w.dzieci)
+                        else:
+                            stos_pelne.extend(w.dzieci)
+                continue
+
             if wezel.czy_lisc:
                 for obj in wezel.dzieci:
                     testy += 1
